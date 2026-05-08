@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tasky — To-Do List App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Background blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="app-wrapper">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Tasky</span>
+      </div>
+      <div class="header-date" id="headerDate"></div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <h1 class="hero-title">Your tasks,<br/><em>organized.</em></h1>
+      <p class="hero-sub">Stay on top of what matters most.</p>
+    </section>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+      <div class="stat">
+        <span class="stat-num" id="statTotal">0</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num" id="statDone">0</span>
+        <span class="stat-label">Done</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num" id="statLeft">0</span>
+        <span class="stat-label">Remaining</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-pct" id="progressPct">0%</span>
+      </div>
+    </div>
+
+    <!-- INPUT AREA -->
+    <div class="input-card">
+      <div class="input-row">
+        <input
+          type="text"
+          id="taskInput"
+          class="task-input"
+          placeholder="Add a new task…"
+          maxlength="120"
+          autocomplete="off"
+        />
+        <select id="categorySelect" class="category-select">
+          <option value="general">📋 General</option>
+          <option value="work">💼 Work</option>
+          <option value="personal">🌿 Personal</option>
+          <option value="urgent">🔥 Urgent</option>
+          <option value="learning">📚 Learning</option>
+        </select>
+        <button class="add-btn" id="addBtn" onclick="addTask()">
+          <span>+</span>
+        </button>
+      </div>
+      <div class="char-count" id="charCount">0 / 120</div>
+    </div>
+
+    <!-- FILTER TABS -->
+    <div class="filter-tabs">
+      <button class="tab active" data-filter="all" onclick="setFilter('all', this)">All</button>
+      <button class="tab" data-filter="active" onclick="setFilter('active', this)">Active</button>
+      <button class="tab" data-filter="completed" onclick="setFilter('completed', this)">Completed</button>
+      <button class="tab tab-clear" onclick="clearCompleted()">Clear Done</button>
+    </div>
+
+    <!-- CATEGORY FILTER -->
+    <div class="cat-filter">
+      <button class="cat-pill active" data-cat="all" onclick="setCatFilter('all', this)">All</button>
+      <button class="cat-pill" data-cat="general" onclick="setCatFilter('general', this)">📋 General</button>
+      <button class="cat-pill" data-cat="work" onclick="setCatFilter('work', this)">💼 Work</button>
+      <button class="cat-pill" data-cat="personal" onclick="setCatFilter('personal', this)">🌿 Personal</button>
+      <button class="cat-pill" data-cat="urgent" onclick="setCatFilter('urgent', this)">🔥 Urgent</button>
+      <button class="cat-pill" data-cat="learning" onclick="setCatFilter('learning', this)">📚 Learning</button>
+    </div>
+
+    <!-- TASK LIST -->
+    <div class="task-list" id="taskList">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">🗒️</div>
+        <p>No tasks yet. Add one above!</p>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      Built with ♥ — Tasky &copy; 2025
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
